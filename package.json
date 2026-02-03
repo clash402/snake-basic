@@ -1,0 +1,17 @@
+{
+  "name": "codex-test",
+  "version": "1.0.0",
+  "description": "Minimal classic Snake game in vanilla JavaScript",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "test": "node --test"
+  },
+  "author": "",
+  "license": "MIT",
+  "keywords": [
+    "snake",
+    "game",
+    "vanilla-js"
+  ]
+}

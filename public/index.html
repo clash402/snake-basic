@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Classic Snake</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>Snake</h1>
+        <p class="tagline">Classic loop: eat food, grow, avoid crashes.</p>
+      </header>
+      <section class="game-panel">
+        <div id="scoreboard" class="scoreboard">
+          <div>Score: <span id="score">0</span></div>
+          <div>High: <span id="high-score">0</span></div>
+          <button id="restart" type="button">Restart</button>
+        </div>
+        <canvas id="board" width="400" height="400" aria-label="Snake board" role="img"></canvas>
+        <div class="controls" aria-label="Controls">
+          <button data-dir="ArrowUp" aria-label="Up">▲</button>
+          <div class="horizontal">
+            <button data-dir="ArrowLeft" aria-label="Left">◀</button>
+            <button data-dir="ArrowDown" aria-label="Down">▼</button>
+            <button data-dir="ArrowRight" aria-label="Right">▶</button>
+          </div>
+        </div>
+        <p id="status" class="status" role="status"></p>
+      </section>
+    </main>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
