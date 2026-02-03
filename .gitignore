@@ -1,0 +1,22 @@
+# Node dependencies
+node_modules
+
+# Logs and runtime data
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build artifacts
+dist
+.parcel-cache
+.cache
+
+# Editor/OS files
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local env overrides
+.env
+.env.local
