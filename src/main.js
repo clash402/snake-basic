@@ -11,11 +11,29 @@ const ctx = canvas.getContext('2d');
 const scoreEl = document.getElementById('score');
 const highScoreEl = document.getElementById('high-score');
 const statusEl = document.getElementById('status');
+const startBtn = document.getElementById('start');
 const restartBtn = document.getElementById('restart');
 const controlButtons = document.querySelectorAll('.controls button');
 
 let state = createInitialState({ gridSize: GRID_SIZE });
 let intervalId = null;
+let isRunning = false;
+
+function setRunning(running) {
+  isRunning = running;
+  if (startBtn) {
+    startBtn.disabled = running;
+    startBtn.textContent = running ? 'Running...' : 'Start';
+  }
+}
+
+function stopLoop() {
+  if (intervalId) {
+    clearInterval(intervalId);
+    intervalId = null;
+  }
+  setRunning(false);
+}
 
 function getHighScore() {
   const stored = localStorage.getItem('snakeHighScore');
@@ -50,6 +68,8 @@ function draw() {
 function updateStatus() {
   if (state.isGameOver) {
     statusEl.textContent = 'Game over. Press restart or tap to play again.';
+  } else if (!isRunning) {
+    statusEl.textContent = 'Press Start or use arrow/WASD keys to begin.';
   } else {
     statusEl.textContent = '';
   }
@@ -60,8 +80,7 @@ function tick() {
   draw();
   updateScores();
   if (state.isGameOver) {
-    clearInterval(intervalId);
-    intervalId = null;
+    stopLoop();
     const highScore = getHighScore();
     if (state.score > highScore) {
       setHighScore(state.score);
@@ -76,21 +95,47 @@ function startLoop() {
     clearInterval(intervalId);
   }
   intervalId = setInterval(tick, TICK_MS);
+  setRunning(true);
   updateStatus();
 }
 
 function handleDirection(input) {
   state = queueDirection(state, input);
+  maybeStartFromInput();
 }
 
 function restartGame() {
+  stopLoop();
   state = reset(state);
   updateScores();
   draw();
   updateStatus();
+}
+
+function startGame({ resetIfNeeded = true } = {}) {
+  if (isRunning) {
+    return;
+  }
+  if (resetIfNeeded && state.isGameOver) {
+    state = reset(state);
+    updateScores();
+    draw();
+  }
   startLoop();
 }
 
+function maybeStartFromInput() {
+  if (!isRunning) {
+    if (state.isGameOver) {
+      state = reset(state);
+      updateScores();
+      draw();
+    }
+    startLoop();
+  }
+}
+
+startBtn.addEventListener('click', () => startGame());
 restartBtn.addEventListener('click', restartGame);
 
 document.addEventListener('keydown', (event) => {
@@ -111,6 +156,7 @@ controlButtons.forEach((button) => {
 });
 
 // Bootstrap
+setRunning(false);
 updateScores();
 draw();
-startLoop();
+updateStatus();
